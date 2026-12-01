@@ -1,4 +1,4 @@
-import axios, { AxiosInstance, AxiosRequestConfig } from "axios";
+import axios, { type AxiosInstance, type AxiosRequestConfig } from "axios";
 import {
   requestLogger,
   responseLogger,
@@ -6,15 +6,15 @@ import {
   setGlobalConfig,
 } from "axios-logger";
 import {
-  FeedbackFilter,
+  type FeedbackFilter,
   GorseException,
-  ItemNeighborsOptions,
-  LatestOptions,
-  RecommendOptions,
-  SessionRecommendOptions,
-  UserNeighborsOptions,
+  type ItemNeighborsOptions,
+  type LatestOptions,
+  type RecommendOptions,
+  type SessionRecommendOptions,
+  type UserNeighborsOptions,
 } from ".";
-import {
+import type {
   ClientOptions,
   CursorOptions,
   Feedback,

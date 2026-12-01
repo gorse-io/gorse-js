@@ -1,5 +1,5 @@
-import { AxiosInstance, AxiosResponse } from "axios";
-import {
+import type { AxiosInstance, AxiosResponse } from "axios";
+import type {
   CursorOptions,
   Feedback,
   FeedbackCursor,

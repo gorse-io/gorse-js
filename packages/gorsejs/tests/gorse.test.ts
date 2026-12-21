@@ -143,6 +143,7 @@ test("test feedback", async () => {
       UserId: "2000",
       ItemId: "1060",
       Value: 2,
+      Labels: { device: "smartphone" },
       Timestamp: "2023-06-02T00:00:00Z",
       Comment: "",
     },
@@ -167,6 +168,9 @@ test("test feedback", async () => {
 
   let userFeedback = await client.getUserFeedbackByType("2000", "watch");
   expect(userFeedback.length).toBe(feedbacks.length);
+  expect(userFeedback.find((fb) => fb.ItemId === "1060")?.Labels).toEqual(
+    feedbacks[1].Labels,
+  );
 
   rowAffected = await client.deleteFeedback({
     type: "watch",

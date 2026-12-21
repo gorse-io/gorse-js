@@ -86,6 +86,7 @@ export interface Feedback<K extends string> {
   UserId: string;
   ItemId: string;
   Value: number;
+  Labels?: unknown;
   Timestamp: DateTime;
   Comment?: string;
 }

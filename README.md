@@ -47,7 +47,7 @@ await client.upsertItem({
 
 // Insert feedback
 await client.insertFeedbacks([
-  { FeedbackType: "star", UserId: "bob", ItemId: "repo:vuejs/vue", Value: 1, Timestamp: "2024-01-02T00:00:00Z", Comment: "" },
+  { FeedbackType: "star", UserId: "bob", ItemId: "repo:vuejs/vue", Value: 1, Labels: { device: "smartphone" }, Timestamp: "2024-01-02T00:00:00Z", Comment: "" },
   { FeedbackType: "star", UserId: "bob", ItemId: "repo:d3/d3", Value: 1, Timestamp: "2024-01-03T00:00:00Z", Comment: "" },
   { FeedbackType: "star", UserId: "bob", ItemId: "repo:moment/moment", Value: 1, Timestamp: "2024-01-04T00:00:00Z", Comment: "" }
 ]);

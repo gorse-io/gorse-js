@@ -4,6 +4,7 @@ import type {
   Success,
   User,
   UserCursor,
+  UserPatch,
   UserNeighborsOptions,
 } from "../interfaces";
 
@@ -35,10 +36,15 @@ export function deleteUser(axios: AxiosInstance, userId: string) {
 export function updateUser(
   axios: AxiosInstance,
   userId: string,
-  userData: User,
+  userData: UserPatch,
+  mergeLabels = false,
 ) {
   return axios
-    .patch<Success, AxiosResponse<Success>>(`/user/${userId}`, userData)
+    .patch<Success, AxiosResponse<Success>>(
+      `/user/${encodeURIComponent(userId)}`,
+      userData,
+      { params: { mergeLabels } },
+    )
     .then(({ data }) => {
       return data.RowAffected;
     });

@@ -63,6 +63,25 @@ test("test users", async () => {
   const respUser = await client.getUser("1000");
   expect(respUser).toEqual(user);
 
+  const Labels = { profile: { keep: "yes", obsolete: "old" } };
+  rowAffected = await client.updateUser("1000", {
+    Comment: "hongmi",
+    Labels,
+  });
+  expect(rowAffected).toBe(1);
+  const updated = await client.getUser("1000");
+  expect(updated.Comment).toBe("hongmi");
+  expect(updated.Labels).toEqual(Labels);
+
+  await client.updateUser(
+    "1000",
+    { Labels: { profile: { obsolete: null, new: "value" } } },
+    true,
+  );
+  expect((await client.getUser("1000")).Labels).toEqual({
+    profile: { keep: "yes", new: "value" },
+  });
+
   rowAffected = await client.deleteUser("1000");
   expect(rowAffected).toBe(1);
   await expect(client.getUser("1000")).rejects.toThrow(GorseException);
@@ -106,13 +125,27 @@ test("test items", async () => {
   };
   let rowAffected = await client.upsertItem(item);
   expect(rowAffected).toBe(1);
-  let respItem = await client.getItem("2000");
+  const respItem = await client.getItem("2000");
   expect(respItem).toEqual(item);
 
-  rowAffected = await client.updateItem("2000", { Comment: "小黄人 (2015)" });
+  const Labels = { profile: { keep: "yes", obsolete: "old" } };
+  rowAffected = await client.updateItem("2000", {
+    Comment: "小黄人 (2015)",
+    Labels,
+  });
   expect(rowAffected).toBe(1);
-  respItem = await client.getItem("2000");
-  expect(respItem.Comment).toBe("小黄人 (2015)");
+  const updated = await client.getItem("2000");
+  expect(updated.Comment).toBe("小黄人 (2015)");
+  expect(updated.Labels).toEqual(Labels);
+
+  await client.updateItem(
+    "2000",
+    { Labels: { profile: { obsolete: null, new: "value" } } },
+    true,
+  );
+  expect((await client.getItem("2000")).Labels).toEqual({
+    profile: { keep: "yes", new: "value" },
+  });
 
   rowAffected = await client.deleteItem("2000");
   expect(rowAffected).toBe(1);

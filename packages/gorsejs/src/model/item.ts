@@ -37,9 +37,14 @@ export function updateItem(
   axios: AxiosInstance,
   itemId: string,
   itemData: ItemPatch,
+  mergeLabels = false,
 ) {
   return axios
-    .patch<Success, AxiosResponse<Success>>(`/item/${itemId}`, itemData)
+    .patch<Success, AxiosResponse<Success>>(
+      `/item/${encodeURIComponent(itemId)}`,
+      itemData,
+      { params: { mergeLabels } },
+    )
     .then(({ data }) => {
       return data.RowAffected;
     });

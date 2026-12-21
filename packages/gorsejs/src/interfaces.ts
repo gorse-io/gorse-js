@@ -77,8 +77,11 @@ export interface Item {
   Labels?: unknown;
 }
 
+export type UserPatch = Partial<User>;
+
 export interface ItemPatch {
   Comment?: string;
+  Labels?: unknown;
 }
 
 export interface Feedback<K extends string> {

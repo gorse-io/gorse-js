@@ -21,6 +21,7 @@ import type {
   Item,
   ItemPatch,
   User,
+  UserPatch,
 } from "./interfaces";
 import {
   deleteFeedback,
@@ -177,8 +178,8 @@ class Gorse<T extends string> {
     return deleteItem(this.axiosClient, id);
   }
 
-  updateItem(id: string, data: ItemPatch) {
-    return updateItem(this.axiosClient, id, data);
+  updateItem(id: string, data: ItemPatch, mergeLabels = false) {
+    return updateItem(this.axiosClient, id, data, mergeLabels);
   }
 
   insertItemCategory(id: string, category: string) {
@@ -219,8 +220,8 @@ class Gorse<T extends string> {
     return deleteUser(this.axiosClient, userId);
   }
 
-  updateUser(userId: string, userData: User) {
-    return updateUser(this.axiosClient, userId, userData);
+  updateUser(userId: string, userData: UserPatch, mergeLabels = false) {
+    return updateUser(this.axiosClient, userId, userData, mergeLabels);
   }
 
   getUsers(options?: CursorOptions) {

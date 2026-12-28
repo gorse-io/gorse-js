@@ -65,7 +65,9 @@ test("test users", async () => {
 
   rowAffected = await client.deleteUser("1000");
   expect(rowAffected).toBe(1);
-  await expect(client.getUser("1000")).rejects.toThrow(GorseException);
+  const missingUser = client.getUser("1000");
+  await expect(missingUser).rejects.toThrow(GorseException);
+  await expect(missingUser).rejects.toHaveProperty("code", 404);
 });
 
 test("test items", async () => {
@@ -116,7 +118,9 @@ test("test items", async () => {
 
   rowAffected = await client.deleteItem("2000");
   expect(rowAffected).toBe(1);
-  await expect(client.getItem("2000")).rejects.toThrow(GorseException);
+  const missingItem = client.getItem("2000");
+  await expect(missingItem).rejects.toThrow(GorseException);
+  await expect(missingItem).rejects.toHaveProperty("code", 404);
 });
 
 test("test search items", async () => {

@@ -68,6 +68,10 @@ test("test users", async () => {
   const missingUser = client.getUser("1000");
   await expect(missingUser).rejects.toThrow(GorseException);
   await expect(missingUser).rejects.toHaveProperty("code", 404);
+  await expect(missingUser).rejects.toHaveProperty(
+    "requestId",
+    expect.stringMatching(/.+/),
+  );
 });
 
 test("test items", async () => {
@@ -121,6 +125,10 @@ test("test items", async () => {
   const missingItem = client.getItem("2000");
   await expect(missingItem).rejects.toThrow(GorseException);
   await expect(missingItem).rejects.toHaveProperty("code", 404);
+  await expect(missingItem).rejects.toHaveProperty(
+    "requestId",
+    expect.stringMatching(/.+/),
+  );
 });
 
 test("test search items", async () => {

@@ -98,11 +98,11 @@ class Gorse<T extends string> {
         throw new GorseException(
           response.status,
           response.data,
-          response.headers["x-request-id"],
+          response.headers["x-request-id"] ?? "",
         );
       }
       // Network errors
-      throw new GorseException(-1, error.message);
+      throw new GorseException(-1, error.message, "");
     });
   }
 

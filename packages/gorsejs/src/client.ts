@@ -95,10 +95,14 @@ class Gorse<T extends string> {
       // HTTP errors
       if ("response" in error) {
         const { response } = error;
-        throw new GorseException(response.status, response.data);
+        throw new GorseException(
+          response.status,
+          response.data,
+          response.headers["x-request-id"] ?? "",
+        );
       }
       // Network errors
-      throw new GorseException(-1, error.message);
+      throw new GorseException(-1, error.message, "");
     });
   }
 
